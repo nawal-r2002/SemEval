@@ -48,6 +48,12 @@ No dependencies at all. Approximates the official setup (same `k1`/`b`, simpler
 tokenisation) and adds RETECO's temporal and turn-depth diagnostics, which are
 not part of the upstream retrieval metrics.
 
+Track 2 query construction is implemented in `query_strategies.py`. The
+`short_history` strategy uses the previous two labeled conversation turns plus
+the current query; use `--strategy short_history` to run it. The `rewrite`
+strategy is an extension point for a model-based implementation and is not
+enabled by the batch runner yet.
+
 ```bash
 python run_release.py --data ../reteco_data --split dev --track1 iota --track2 drones
 ```

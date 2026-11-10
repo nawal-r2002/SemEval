@@ -76,7 +76,7 @@ def main():
         d = os.path.join(t2_root, dom)
         os.makedirs(os.path.join(runs, "track2", dom), exist_ok=True)
         entry = {}
-        for strategy in ("current", "history"):
+        for strategy in ("current", "history", "short_history"):
             run = os.path.join(runs, "track2", dom, f"2a_{strategy}_{sp}.txt")
             sh("bm25_baseline.py", "--track", "2", "--strategy", strategy,
                "--top-k", str(args.top_k), "--corpus", f"{d}/documents.jsonl",
@@ -84,7 +84,8 @@ def main():
             entry[strategy] = score(2, run, f"{d}/qrels_{sp}.txt")
         results["track2_recor"][dom] = entry
         print(f"track2/{dom:<18} 2a current {entry['current']['nDCG@10']:.4f}   "
-              f"history {entry['history']['nDCG@10']:.4f}", flush=True)
+              f"history {entry['history']['nDCG@10']:.4f}   "
+              f"short_history {entry['short_history']['nDCG@10']:.4f}", flush=True)
 
     os.makedirs(runs, exist_ok=True)
     path = os.path.join(runs, f"baseline_{sp}.json")
