@@ -12,6 +12,7 @@ TRACK 2 (per turn; --strategy chooses how conversation context enters the query)
     python bm25_baseline.py --track 2 --strategy current \
         --corpus earthscience_documents.jsonl --queries earthscience_benchmark.json --out run.txt
     python bm25_baseline.py --track 2 --strategy history ...   # prepend conversation history
+    python bm25_baseline.py --track 2 --strategy short_history ...  # last two turns
 
 Output:  qid  Q0  docid  rank  score  bm25
 """
@@ -19,6 +20,7 @@ import argparse
 import json
 
 from bm25 import BM25
+from query_strategies import build_query
 
 
 def read_jsonl(path):
@@ -50,20 +52,14 @@ def track1_queries(path, level):
 
 
 def track2_queries(path, strategy):
-    bench = json.load(open(path))
+    with open(path, encoding="utf-8") as f:
+        bench = json.load(f)
     conv = [bench] if isinstance(bench, dict) else bench
     out = []
     for c in conv:
         for t in c["turns"]:
             qid = f"{c['id']}_turn_{t['turn_id']}"
-            if strategy == "history":
-                hist = t.get("conversation_history", "")
-                if hist.lower().startswith("no previous"):
-                    hist = ""
-                q = (hist + " " + t["query"]).strip()
-            else:  # current
-                q = t["query"]
-            out.append((qid, q))
+            out.append((qid, build_query(t, strategy)))
     return out
 
 
@@ -74,7 +70,11 @@ def main():
     ap.add_argument("--queries", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--level", choices=["query", "step"], default="query")
-    ap.add_argument("--strategy", choices=["current", "history"], default="current")
+    ap.add_argument(
+        "--strategy",
+        choices=["current", "history", "full_history", "short_history", "rewrite"],
+        default="current",
+    )
     ap.add_argument("--top-k", type=int, default=100)
     ap.add_argument("--k1", type=float, default=0.9)
     ap.add_argument("--b", type=float, default=0.4)
