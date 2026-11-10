@@ -36,7 +36,7 @@ def load_histories(data, records):
             conversations = json.load(f)
         for conversation in conversations:
             for turn in conversation["turns"]:
-                qid = f"{c['id']}_turn_{t['turn_id']}"
+                qid = f"{conversation['id']}_turn_{turn['turn_id']}"
                 histories[qid] = turn.get("conversation_history", "")
     return histories
 
@@ -106,6 +106,9 @@ def samples_for_verification(in_path, out_path, k, seed, data_root=None):
     pairs = [r for r in load_file(in_path).values() if r["turn_id"] > 1]
     rng=random.Random(seed)
     sample = rng.sample(pairs, min(k, len(pairs)))
+    histories={}
+    if data_root:
+        histories=load_histories(data_root, sample)
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", encoding="utf-8") as f:
@@ -115,13 +118,55 @@ def samples_for_verification(in_path, out_path, k, seed, data_root=None):
             row["verdict"]=""
             row["problem"]=""
             if rec["qid"] in histories:
-                row["history"] = histories[r["qid"]]
+                row["history"] = histories[rec["qid"]]
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     print(f"Wrote {len(sample)} rewrites to verify -> {out_path}")
     print("\nHand-verify and report rejection rate manually")
 
     def main():
+        parser = argparse.ArgumentParser()
+        parser.add_argument("--splits", nargs="+", default=["train"], help="train and/or dev")
+        parser.add_argument("--method", default="simple", choices=["simple", "llm"])
+        parser.add_argument("--prompt", choices=list(PROMPTS), default="resolver")
+        parser.add_argument("--n", type=int, default=2)
+        parser.add_argument("--endpoint")
+        parser.add_argument("--model", default="llama3.1:8b")
+        parser.add_argument("--temperature", type=float, default=0.0)
+        parser.add_argument("--seed", type=int, default=7650)
+        parser.add_argument("--timeout", type=float, default=60)
+        parser.add_argument("--max-history-chars", type=int, default=6000)
+        parser.add_argument("--audit")
+        parser.add_argument("--n_audit", default=100)
+        parser.add_argument("--data", default="")
+        args = parser.parse_args()
+        if args.audit:
+            samples_for_verification(args.audit, "", args.n_audit, args.seed, args.data)
+        root = os.path.join(args.data, "track2_recor") 
+        domains= sorted(os.listdir(root))
+        tag = args.prompt if args.method == "llm" else f"n{args.n}"
+        out = f"rewrites_{args.method}_{tag}.jsonl"
+        cache=load_file(out)
+        results=[]
+        todo=[]
+        for domain in domains:
+            for split in args.splits:
+                with open(os.path.join(root, domain, f"benchmark_{split}.json"), encoding="utf-8") as f:
+                    conversations=json.load(f)
+                for conversation in conversations:
+                    for turn in conversation["turns"]:
+                        qid = f"{conversation['id']}_turn_{turn['turn_id']}"
+                        if qid in cache:
+                            continue
+                        history = (turn.get("conversation_history") or "").strip()
+                        pairs = parse_history(history)
+
+
+
+
+
+
+
         
 
 
