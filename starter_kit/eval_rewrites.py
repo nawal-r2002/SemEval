@@ -89,7 +89,7 @@ def main():
     query_wise_json = {f"{domain}/{qid}": s for (domain, qid), s in query_wise_result.items()}
     with open(out, "w", encoding="utf-8") as f:
         json.dump({"split": args.split, "turns": turn_wise_result, "averages": averages,
-                   "per_domain": domain_wise_result, "per_query": query_wise_json})
+                   "per_domain": domain_wise_result, "per_query": query_wise_json}, f, indent=2)
 
 
 
