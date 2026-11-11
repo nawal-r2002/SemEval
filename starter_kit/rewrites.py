@@ -116,11 +116,12 @@ def samples_for_verification(in_path, out_path, k, seed, data_root=None):
     with out_path.open("w", encoding="utf-8") as f:
         for rec in sample:
             key = (rec["domain"], rec["qid"])
+            row = {"qid": rec["qid"], "prompt": rec.get("prompt"), "query": rec["query"],
+                   "rewrite": rec["rewrite"]}
             if key in histories:
                 row["history"] = histories[key]
 
-            row = {"qid": rec["qid"], "prompt": rec.get("prompt"), "query": rec["query"],
-                   "rewrite": rec["rewrite"]}
+            
             row["verdict"]=""
             row["problem"]=""
             
@@ -136,7 +137,7 @@ def main():
     parser.add_argument("--method", default="simple", choices=["simple", "llm"])
     parser.add_argument("--prompt", choices=list(PROMPTS), default="resolver")
     parser.add_argument("--n", type=int, default=2)
-
+    parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--model", default="llama3.1:8b")
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--seed", type=int, default=7650)
@@ -180,14 +181,16 @@ def main():
                         todo.append((record, history))
                     
                     
-                    
+    if args.limit:
+        todo = todo[:args.limit]
+                     
     print(f"LLM calls: {len(todo)}, cached: {len(cache)}")                    
         
     with open(out, "a", encoding="utf-8") as f:
         for record in results:
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
         if todo:
-            with ThreadPoolExecutor(4) as executor:
+            with ThreadPoolExecutor(16) as executor:
                 futures = {}
                 for record, history in todo:
                     future = executor.submit(llm_rewrite, record["query"], args.prompt, history, args)
