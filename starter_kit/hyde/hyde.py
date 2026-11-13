@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 PROMPT_VERSION = "hyde_v1"
 DEFAULT_MODEL = "gpt-6-luna"
 INSTRUCTIONS = """Generate a hypothetical document passage for conversational retrieval.

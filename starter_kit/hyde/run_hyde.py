@@ -3,9 +3,13 @@
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 from hyde import ROOT, benchmark_turns, deterministic_sample, load_cache
+
+# Reuse the shared evaluator from the parent starter-kit directory.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from official_baseline import (OfficialBM25, calculate_retrieval_metrics,
                                load_corpus, restrict_to_corpus, topics_2a)
 
