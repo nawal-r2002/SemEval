@@ -28,6 +28,7 @@ from collections import defaultdict
 
 import pytrec_eval
 from tqdm import tqdm
+from query_strategies import build_query
 
 K_VALUES = [1, 5, 10, 25, 50, 100]
 
@@ -141,7 +142,7 @@ def topics_1b(domain_dir, split):
     return queries, ids, gt
 
 
-def _recor_topics(domain_dir, split, append_history):
+def _recor_topics(domain_dir, split, append_history, query_fn=None):
     """RECOR/experiments/retrieval/ablation_eval.py query construction."""
     convs = json.load(open(os.path.join(domain_dir, f"benchmark_{split}.json"),
                            encoding="utf-8"))
@@ -151,13 +152,17 @@ def _recor_topics(domain_dir, split, append_history):
             gold = t.get("gold_doc_ids") or t.get("supporting_doc_ids") or []
             if not gold:                       # upstream skips turns with no gold
                 continue
-            parts = [t["query"]]
-            if append_history:
-                hist = t.get("conversation_history", "")
-                if hist and hist != "No previous conversation.":
-                    parts.append(f"Conversation History:\n{hist}")
+            if query_fn is not None:
+                query = query_fn(t)
+            else:
+                parts = [t["query"]]
+                if append_history:
+                    hist = t.get("conversation_history", "")
+                    if hist and hist != "No previous conversation.":
+                        parts.append(f"Conversation History:\n{hist}")
+                query = "\n\n".join(parts)
             qid = f"{c['id']}_turn_{t['turn_id']}"
-            queries.append("\n\n".join(parts))
+            queries.append(query)
             ids.append(qid)
             gt[qid] = {g: 1 for g in gold}
     return queries, ids, gt
@@ -172,6 +177,8 @@ def topics_2a_hist(domain_dir, split):
     """Paper Table 3/4 '+Hist': query + conversation history."""
     return _recor_topics(domain_dir, split, append_history=True)
 
+def topics_2a_short(domain_dir, split):
+    return _recor_topics(domain_dir, split, False, query_fn=lambda t: build_query(t, "short_history"))
 
 def restrict_to_corpus(gt, corpus_ids):
     """Upstream gold occasionally names a doc absent from the corpus; such a
@@ -207,7 +214,7 @@ def main():
     t2 = os.path.join(data, "track2_recor")
     for dom in (args.track2 if args.track2 is not None else sorted(os.listdir(t2))):
         jobs.append(("track2_recor", dom, os.path.join(t2, dom), "doc_id",
-                     {"2a": topics_2a, "2a_hist": topics_2a_hist}))
+                     {"2a": topics_2a, "2a_hist": topics_2a_hist, "2a_short_hist": topics_2a_short}))
 
     for track, dom, ddir, corpus_key, subtracks in jobs:
         cache = os.path.join(out, track, dom, "results.json")
@@ -264,7 +271,7 @@ def main():
             summary["macro_average"][track][key]["num_topics"] = sum(
                 v["num_topics"] for v in vals)
 
-    with open(os.path.join(out, "summary.json"), "w") as f:
+    with open(os.path.join(out, "summary_with_short.json"), "w") as f:
         json.dump(summary, f, indent=2)
 
     print("\n" + "=" * 70)
@@ -275,7 +282,7 @@ def main():
             print(f"  {track:<14} {key:<10} nDCG@10 {m['NDCG@10']:.4f}   "
                   f"MAP@10 {m['MAP@10']:.4f}  Recall@10 {m['Recall@10']:.4f}  "
                   f"MRR {m['MRR']:.4f}  ({m['num_topics']} topics)")
-    print(f"\nwrote {os.path.join(out, 'summary.json')}")
+    print(f"\nwrote {os.path.join(out, 'summary_with_short.json')}")
 
 
 if __name__ == "__main__":
