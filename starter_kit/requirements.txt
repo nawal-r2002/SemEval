@@ -12,3 +12,6 @@ pytrec_eval>=0.5
 gensim>=4.4
 pyserini>=2.4
 tqdm
+
+# HyDE hypothetical passage generation (API key required only for generation):
+openai>=2.0
