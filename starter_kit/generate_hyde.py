@@ -28,6 +28,10 @@ def main():
     ap.add_argument("--split", choices=["train", "dev"], default="train")
     ap.add_argument("--out", type=Path, default=ROOT / "data/generated_queries/hyde_v1")
     ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--reasoning-effort", choices=["none", "low", "medium", "high", "xhigh", "max"],
+                    default="none")
+    ap.add_argument("--max-output-tokens", type=int, default=300,
+                    help="combined reasoning and answer token budget")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--rpm", type=int, default=10, help="maximum API requests per minute")
     ap.add_argument("--limit", type=int, help="first N turns per domain, for smoke checks")
@@ -36,16 +40,17 @@ def main():
     ap.add_argument("--seed", type=int, default=7650, help="sampling seed")
     ap.add_argument("--dry-run", action="store_true", help="print prompts without API calls or writes")
     args = ap.parse_args()
-    if (args.workers < 1 or args.rpm < 1 or
+    if (args.workers < 1 or args.rpm < 1 or args.max_output_tokens < 1 or
             (args.limit is not None and args.limit < 1) or
             (args.sample_per_domain is not None and args.sample_per_domain < 1)):
-        ap.error("--workers, --rpm, --limit, and --sample-per-domain must be positive")
+        ap.error("--workers, --rpm, --max-output-tokens, --limit, and --sample-per-domain must be positive")
     if args.limit is not None and args.sample_per_domain is not None:
         ap.error("--limit and --sample-per-domain cannot be used together")
 
     config = {"model": args.model, "prompt_version": PROMPT_VERSION,
-              "reasoning_effort": "none", "temperature": 0,
-              "max_output_tokens": 300}
+              "reasoning_effort": args.reasoning_effort,
+              "temperature": 0 if args.reasoning_effort == "none" else None,
+              "max_output_tokens": args.max_output_tokens}
     root = args.data.resolve() / "track2_recor"
     domains = args.domains or sorted(p.name for p in root.iterdir() if p.is_dir())
     jobs = []
@@ -103,7 +108,8 @@ def main():
             try:
                 return client.responses.create(
                     model=args.model, instructions=INSTRUCTIONS, input=prompt,
-                    reasoning={"effort": "none"}, temperature=0,
+                    reasoning={"effort": args.reasoning_effort},
+                    **({"temperature": 0} if args.reasoning_effort == "none" else {}),
                     max_output_tokens=config["max_output_tokens"], store=False)
             except (APIConnectionError, APIStatusError) as exc:
                 status = getattr(exc, "status_code", None)
