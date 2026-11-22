@@ -1,0 +1,92 @@
+{
+  "domain": "law",
+  "split": "dev",
+  "expected_topics": 66,
+  "scored_topics": 66,
+  "excluded_topics": 0,
+  "metrics": {
+    "appender": {
+      "NDCG@10": 0.34563835768865414,
+      "Recall@100": 0.8232323232323233,
+      "Recall@1000": 0.9484848484848485,
+      "MRR@10": 0.41521164021164025,
+      "num_topics": 66
+    },
+    "expansion": {
+      "NDCG@10": 0.354398632206534,
+      "Recall@100": 0.8674242424242424,
+      "Recall@1000": 0.959090909090909,
+      "MRR@10": 0.41443602693602694,
+      "num_topics": 66
+    },
+    "hyde": {
+      "NDCG@10": 0.2779140857404528,
+      "Recall@100": 0.9136363636363636,
+      "Recall@1000": 0.9772727272727273,
+      "MRR@10": 0.31664261664261667,
+      "num_topics": 66
+    },
+    "rrf": {
+      "NDCG@10": 0.3525377569486592,
+      "Recall@100": 0.9025252525252526,
+      "Recall@1000": 0.9772727272727273,
+      "MRR@10": 0.38541366041366043,
+      "num_topics": 66
+    }
+  },
+  "timings": {
+    "retrieval": {
+      "index_seconds": 0.0,
+      "components": {
+        "appender": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.03907979201176204,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.03954020899254829
+        },
+        "expansion": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.0403130839986261,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.04083762498339638
+        },
+        "hyde": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.04028833398479037,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.04061424999963492
+        }
+      },
+      "corpus_load_seconds": 0.07034375000512227,
+      "total_seconds": 0.202644875011174
+    },
+    "fusion_seconds": 0.062002374994335696,
+    "scoring_seconds": 0.08026099999551661,
+    "total_seconds_before_export": 0.3468249160214327
+  },
+  "ranking_signatures": {
+    "appender": "d5df4a2a76cca5cc6e03d66cb3c5d4629a2a5c2880a701520d686f729c51a7a4",
+    "expansion": "371147dd75bbbab59350f4163f1ffa16622441d895bc5b86fee9bb88aa1b04e1",
+    "hyde": "3c12ed25369363c93955c8ed73f99e5ab1523742648d0733ef41374f2508070c"
+  },
+  "generation_sources": {
+    "appender": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_appender.jsonl",
+      "sha256": "66eb9a6d56342c23bf3ecc75aee56208b2f5b08ecc11a151e24e9162509c3675"
+    },
+    "expansion": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_expansion.jsonl",
+      "sha256": "d211dad1fac18d0ef08e169612e41ce5e982eed5f7f7b3f18f445656a9c01841"
+    },
+    "hyde": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/hyde/passages/sol_dev_full/law_dev.jsonl",
+      "sha256": "2e4931881dbfd2bcbce59c1bef7e4661fe0125a1b25a9c2b571503e2c3177611"
+    }
+  },
+  "corpus_sha256": "7fe99a05101b130ccbd66bb43a3dad75c03a0dde4df9c1fd7fcee40728cbaa0b",
+  "benchmark_sha256": "7cbe2ebcb38fc4e94d675b79d5fabd686ba70f33209112ad2d7615ffc346e277",
+  "qrels_sha256": "3f96bb7c70181010bd673440778b7f5657cecfc23fb005396b7dee67d9d0ec3e"
+}

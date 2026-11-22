@@ -1,0 +1,92 @@
+{
+  "domain": "earth_science",
+  "split": "dev",
+  "expected_topics": 133,
+  "scored_topics": 133,
+  "excluded_topics": 0,
+  "metrics": {
+    "appender": {
+      "NDCG@10": 0.6227318688470129,
+      "Recall@100": 0.9151629072681704,
+      "Recall@1000": 0.9774436090225563,
+      "MRR@10": 0.6041711421410669,
+      "num_topics": 133
+    },
+    "expansion": {
+      "NDCG@10": 0.6305605399960668,
+      "Recall@100": 0.9204260651629073,
+      "Recall@1000": 0.9774436090225563,
+      "MRR@10": 0.6072532521780643,
+      "num_topics": 133
+    },
+    "hyde": {
+      "NDCG@10": 0.5904185568007566,
+      "Recall@100": 0.9486215538847118,
+      "Recall@1000": 1.0,
+      "MRR@10": 0.5454857381549111,
+      "num_topics": 133
+    },
+    "rrf": {
+      "NDCG@10": 0.6674690027235987,
+      "Recall@100": 0.9486215538847118,
+      "Recall@1000": 1.0,
+      "MRR@10": 0.6355352667382743,
+      "num_topics": 133
+    }
+  },
+  "timings": {
+    "retrieval": {
+      "index_seconds": 0.0,
+      "components": {
+        "appender": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.11900058400351554,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.11998270900221542
+        },
+        "expansion": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.0961686669907067,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.09729062500991859
+        },
+        "hyde": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.08682533301180229,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.08773741702316329
+        }
+      },
+      "corpus_load_seconds": 0.26242966699646786,
+      "total_seconds": 0.59844137498294
+    },
+    "fusion_seconds": 0.15032129100291058,
+    "scoring_seconds": 0.19191916601266712,
+    "total_seconds_before_export": 0.9481752499996219
+  },
+  "ranking_signatures": {
+    "appender": "97e9cbf30b4bf46323d4e74ab850e0ac876f02c97452b66cb371c27443fff0a4",
+    "expansion": "465e9895ea5becd21f3d3940f2936d146b74536005649b1a4e6d5cf9962d82d5",
+    "hyde": "d498c5daeab0362d2268d77217fdee63b6aafa4e170b7911a96503d27cb232b2"
+  },
+  "generation_sources": {
+    "appender": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_appender.jsonl",
+      "sha256": "66eb9a6d56342c23bf3ecc75aee56208b2f5b08ecc11a151e24e9162509c3675"
+    },
+    "expansion": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_expansion.jsonl",
+      "sha256": "d211dad1fac18d0ef08e169612e41ce5e982eed5f7f7b3f18f445656a9c01841"
+    },
+    "hyde": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/hyde/passages/sol_dev_full/earth_science_dev.jsonl",
+      "sha256": "a1825c582ef57ab97e56a7c0e3baf812641ba0a8a35df778c2cada56a9887228"
+    }
+  },
+  "corpus_sha256": "7c1a8920045c7680ba315a8708d40e01ac39fcbc64f97ffbe62156deb2cbb23b",
+  "benchmark_sha256": "9a456a4d24812bd1b7ad040ab51b1d663945b144909296afeaf8947dc8cc7218",
+  "qrels_sha256": "a1991c53954afc9f1cd2afd10dd291440339ee570d0eaafeef3dd5fe5ad4f045"
+}

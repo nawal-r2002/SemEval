@@ -1,0 +1,88 @@
+{
+  "domain": "law",
+  "split": "dev",
+  "expected_topics": 66,
+  "scored_topics": 66,
+  "excluded_topics": 0,
+  "metrics": {
+    "history": {
+      "NDCG@10": 0.34369930884760724,
+      "Recall@100": 0.8232323232323233,
+      "Recall@1000": 0.9409090909090909,
+      "MRR@10": 0.42492784992784993,
+      "num_topics": 66
+    },
+    "expansion": {
+      "NDCG@10": 0.354398632206534,
+      "Recall@100": 0.8674242424242424,
+      "Recall@1000": 0.959090909090909,
+      "MRR@10": 0.41443602693602694,
+      "num_topics": 66
+    },
+    "hyde": {
+      "NDCG@10": 0.2779140857404528,
+      "Recall@100": 0.9136363636363636,
+      "Recall@1000": 0.9772727272727273,
+      "MRR@10": 0.31664261664261667,
+      "num_topics": 66
+    },
+    "rrf": {
+      "NDCG@10": 0.36073356417745633,
+      "Recall@100": 0.9025252525252526,
+      "Recall@1000": 0.9772727272727273,
+      "MRR@10": 0.39755892255892256,
+      "num_topics": 66
+    }
+  },
+  "timings": {
+    "retrieval": {
+      "index_seconds": 0.0,
+      "components": {
+        "history": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.044628000003285706,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.04503491701325402
+        },
+        "expansion": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.04821620800066739,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.04897512501338497
+        },
+        "hyde": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.0465680000197608,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.04710583298583515
+        }
+      },
+      "corpus_load_seconds": 0.0681608330050949,
+      "total_seconds": 0.22006383299594745
+    },
+    "fusion_seconds": 0.06931395799620077,
+    "scoring_seconds": 0.08324508302030154,
+    "total_seconds_before_export": 0.37563537500682287
+  },
+  "ranking_signatures": {
+    "history": "6a562a359eb180941e808aeb570acdb7aa97884775069d6d8ef88c781079c5dd",
+    "expansion": "371147dd75bbbab59350f4163f1ffa16622441d895bc5b86fee9bb88aa1b04e1",
+    "hyde": "3c12ed25369363c93955c8ed73f99e5ab1523742648d0733ef41374f2508070c"
+  },
+  "generation_sources": {
+    "expansion": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_expansion.jsonl",
+      "sha256": "d211dad1fac18d0ef08e169612e41ce5e982eed5f7f7b3f18f445656a9c01841"
+    },
+    "hyde": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/hyde/passages/sol_dev_full/law_dev.jsonl",
+      "sha256": "2e4931881dbfd2bcbce59c1bef7e4661fe0125a1b25a9c2b571503e2c3177611"
+    }
+  },
+  "corpus_sha256": "7fe99a05101b130ccbd66bb43a3dad75c03a0dde4df9c1fd7fcee40728cbaa0b",
+  "benchmark_sha256": "7cbe2ebcb38fc4e94d675b79d5fabd686ba70f33209112ad2d7615ffc346e277",
+  "qrels_sha256": "3f96bb7c70181010bd673440778b7f5657cecfc23fb005396b7dee67d9d0ec3e"
+}

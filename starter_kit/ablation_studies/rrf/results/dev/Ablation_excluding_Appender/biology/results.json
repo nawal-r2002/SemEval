@@ -1,0 +1,88 @@
+{
+  "domain": "biology",
+  "split": "dev",
+  "expected_topics": 115,
+  "scored_topics": 115,
+  "excluded_topics": 0,
+  "metrics": {
+    "history": {
+      "NDCG@10": 0.6064855763512755,
+      "Recall@100": 0.912608695652174,
+      "Recall@1000": 0.9640579710144926,
+      "MRR@10": 0.5988854382332643,
+      "num_topics": 115
+    },
+    "expansion": {
+      "NDCG@10": 0.6330680177138696,
+      "Recall@100": 0.9246376811594202,
+      "Recall@1000": 0.9692753623188406,
+      "MRR@10": 0.6195238095238095,
+      "num_topics": 115
+    },
+    "hyde": {
+      "NDCG@10": 0.681509655420249,
+      "Recall@100": 0.9583229813664597,
+      "Recall@1000": 0.9808695652173913,
+      "MRR@10": 0.6629813664596274,
+      "num_topics": 115
+    },
+    "rrf": {
+      "NDCG@10": 0.6744949012627683,
+      "Recall@100": 0.9721739130434782,
+      "Recall@1000": 0.9826086956521739,
+      "MRR@10": 0.6679434092477571,
+      "num_topics": 115
+    }
+  },
+  "timings": {
+    "retrieval": {
+      "index_seconds": 0.0,
+      "components": {
+        "history": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.08510150000802241,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.08568816600018181
+        },
+        "expansion": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.08264108299044892,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.08350287500070408
+        },
+        "hyde": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.08087937501841225,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.08173029098543338
+        }
+      },
+      "corpus_load_seconds": 0.12751112499972805,
+      "total_seconds": 0.397812375013018
+    },
+    "fusion_seconds": 0.13190912498976104,
+    "scoring_seconds": 0.17280075000599027,
+    "total_seconds_before_export": 0.7071890000079293
+  },
+  "ranking_signatures": {
+    "history": "be22ef4e3a195c586bc1bd454feccf19fe4ffbee3d4b328484590f9659aefac9",
+    "expansion": "993cf73c6722e4c2a0ac8fa578f380f2a6f2014a71a669304679c74ece9ceef1",
+    "hyde": "cb15644328ebe77b50ce9310118d15cf97fce43d8504393d400a9f84ab481a2d"
+  },
+  "generation_sources": {
+    "expansion": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_expansion.jsonl",
+      "sha256": "d211dad1fac18d0ef08e169612e41ce5e982eed5f7f7b3f18f445656a9c01841"
+    },
+    "hyde": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/hyde/passages/sol_dev_full/biology_dev.jsonl",
+      "sha256": "2b8322c5fab78070d9858e4f162a431c4715de817172ce437130a43e9e8cca50"
+    }
+  },
+  "corpus_sha256": "6c57f950e804ee13ca89475fffe35966808ddf7450836e7f7125ad9a3776c9d6",
+  "benchmark_sha256": "f01a17660c2c45948fbbc93e5091f321cb679a8307cf6615ef3d7d764260217a",
+  "qrels_sha256": "b09e055449c1d7b449e2aa53a8daae7aa26ac2e92864548d1b5121e41b174984"
+}

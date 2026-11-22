@@ -1,0 +1,88 @@
+{
+  "domain": "hardware",
+  "split": "dev",
+  "expected_topics": 58,
+  "scored_topics": 58,
+  "excluded_topics": 0,
+  "metrics": {
+    "history": {
+      "NDCG@10": 0.33778416180358817,
+      "Recall@100": 0.7183908045977011,
+      "Recall@1000": 0.875,
+      "MRR@10": 0.3907224958949097,
+      "num_topics": 58
+    },
+    "expansion": {
+      "NDCG@10": 0.3669306177574198,
+      "Recall@100": 0.7931034482758621,
+      "Recall@1000": 0.9267241379310345,
+      "MRR@10": 0.4064313081554461,
+      "num_topics": 58
+    },
+    "hyde": {
+      "NDCG@10": 0.23378331827047388,
+      "Recall@100": 0.7068965517241379,
+      "Recall@1000": 0.9181034482758621,
+      "MRR@10": 0.1991310892172961,
+      "num_topics": 58
+    },
+    "rrf": {
+      "NDCG@10": 0.3377351153630991,
+      "Recall@100": 0.8189655172413793,
+      "Recall@1000": 0.9525862068965517,
+      "MRR@10": 0.343643951833607,
+      "num_topics": 58
+    }
+  },
+  "timings": {
+    "retrieval": {
+      "index_seconds": 0.0,
+      "components": {
+        "history": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.0363506659923587,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.036682041973108426
+        },
+        "expansion": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.03494691601372324,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.0355579589959234
+        },
+        "hyde": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.042348749993834645,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.042650833987863734
+        }
+      },
+      "corpus_load_seconds": 0.0741369999886956,
+      "total_seconds": 0.20018195899319835
+    },
+    "fusion_seconds": 0.0584076659870334,
+    "scoring_seconds": 0.07199950001086108,
+    "total_seconds_before_export": 0.3330725830164738
+  },
+  "ranking_signatures": {
+    "history": "7991aa1454056a6346a3b245c21cc1189e2661128608d016d142b387113c5e73",
+    "expansion": "47f7f90cc50bb8709f48c075f5e341a921bcab102d8bc3cc2e965ed264938940",
+    "hyde": "93b7338d4e86ccfb5766fa4a077f9f68a76f266c2e67ac1fb1f124a50c545243"
+  },
+  "generation_sources": {
+    "expansion": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_expansion.jsonl",
+      "sha256": "d211dad1fac18d0ef08e169612e41ce5e982eed5f7f7b3f18f445656a9c01841"
+    },
+    "hyde": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/hyde/passages/sol_dev_full/hardware_dev.jsonl",
+      "sha256": "9c1530d70588418cd55eb0c78645c99ee0aeb0b830160fb8e2c1d6039488fd21"
+    }
+  },
+  "corpus_sha256": "b7be030e2f0475ffa40cf59943a49a9aa6978b1415cf721aa664391c2171bbc5",
+  "benchmark_sha256": "ca2b300a2728cdea9aacf77971d621fa5f82bd1966d99f607f2f83457d983de7",
+  "qrels_sha256": "ae19f1a23e3f5d1c9ff16e516fe3604b829e3d362dea7b57df1e197be7749b72"
+}

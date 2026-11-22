@@ -1,0 +1,107 @@
+{
+  "domain": "biology",
+  "split": "dev",
+  "expected_topics": 115,
+  "scored_topics": 115,
+  "excluded_topics": 0,
+  "metrics": {
+    "history": {
+      "NDCG@10": 0.6064855763512755,
+      "Recall@100": 0.912608695652174,
+      "Recall@1000": 0.9640579710144926,
+      "MRR@10": 0.5988854382332643,
+      "num_topics": 115
+    },
+    "appender": {
+      "NDCG@10": 0.6095261109654109,
+      "Recall@100": 0.9143478260869565,
+      "Recall@1000": 0.9640579710144926,
+      "MRR@10": 0.6076915113871636,
+      "num_topics": 115
+    },
+    "expansion": {
+      "NDCG@10": 0.6330680177138696,
+      "Recall@100": 0.9246376811594202,
+      "Recall@1000": 0.9692753623188406,
+      "MRR@10": 0.6195238095238095,
+      "num_topics": 115
+    },
+    "hyde": {
+      "NDCG@10": 0.681509655420249,
+      "Recall@100": 0.9583229813664597,
+      "Recall@1000": 0.9808695652173913,
+      "MRR@10": 0.6629813664596274,
+      "num_topics": 115
+    },
+    "rrf": {
+      "NDCG@10": 0.6622910813669252,
+      "Recall@100": 0.9553623188405796,
+      "Recall@1000": 0.9826086956521739,
+      "MRR@10": 0.6565631469979296,
+      "num_topics": 115
+    }
+  },
+  "timings": {
+    "retrieval": {
+      "index_seconds": 8.986309583997354,
+      "components": {
+        "history": {
+          "cache_hit": false,
+          "cache_load_seconds": 3.2666983315721154e-05,
+          "retrieval_seconds": 1.7405657090130262,
+          "cache_write_seconds": 0.4605981670028996,
+          "total_seconds": 11.188628667005105
+        },
+        "appender": {
+          "cache_hit": false,
+          "cache_load_seconds": 4.5666994992643595e-05,
+          "retrieval_seconds": 1.8545080000185408,
+          "cache_write_seconds": 0.46096749999560416,
+          "total_seconds": 2.316913500020746
+        },
+        "expansion": {
+          "cache_hit": false,
+          "cache_load_seconds": 4.141699173487723e-05,
+          "retrieval_seconds": 1.8209649579948746,
+          "cache_write_seconds": 0.46213149998220615,
+          "total_seconds": 2.284523958020145
+        },
+        "hyde": {
+          "cache_hit": false,
+          "cache_load_seconds": 4.433299181982875e-05,
+          "retrieval_seconds": 1.763142167008482,
+          "cache_write_seconds": 0.47059429102228023,
+          "total_seconds": 2.2352492499921937
+        }
+      },
+      "corpus_load_seconds": 0.13877720898017287,
+      "total_seconds": 18.177327999990666
+    },
+    "fusion_seconds": 0.11848820801242255,
+    "scoring_seconds": 0.23668433399870992,
+    "total_seconds_before_export": 18.542370999988634
+  },
+  "ranking_signatures": {
+    "history": "be22ef4e3a195c586bc1bd454feccf19fe4ffbee3d4b328484590f9659aefac9",
+    "appender": "a0372c34476625400a69f58ed5f09f70faa7d6ff678b04da83c9a6a68b14d3ec",
+    "expansion": "993cf73c6722e4c2a0ac8fa578f380f2a6f2014a71a669304679c74ece9ceef1",
+    "hyde": "cb15644328ebe77b50ce9310118d15cf97fce43d8504393d400a9f84ab481a2d"
+  },
+  "generation_sources": {
+    "appender": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_appender.jsonl",
+      "sha256": "66eb9a6d56342c23bf3ecc75aee56208b2f5b08ecc11a151e24e9162509c3675"
+    },
+    "expansion": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_expansion.jsonl",
+      "sha256": "d211dad1fac18d0ef08e169612e41ce5e982eed5f7f7b3f18f445656a9c01841"
+    },
+    "hyde": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/hyde/passages/sol_dev_full/biology_dev.jsonl",
+      "sha256": "2b8322c5fab78070d9858e4f162a431c4715de817172ce437130a43e9e8cca50"
+    }
+  },
+  "corpus_sha256": "6c57f950e804ee13ca89475fffe35966808ddf7450836e7f7125ad9a3776c9d6",
+  "benchmark_sha256": "f01a17660c2c45948fbbc93e5091f321cb679a8307cf6615ef3d7d764260217a",
+  "qrels_sha256": "b09e055449c1d7b449e2aa53a8daae7aa26ac2e92864548d1b5121e41b174984"
+}

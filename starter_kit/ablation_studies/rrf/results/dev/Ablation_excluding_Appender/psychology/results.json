@@ -1,0 +1,88 @@
+{
+  "domain": "psychology",
+  "split": "dev",
+  "expected_topics": 99,
+  "scored_topics": 99,
+  "excluded_topics": 0,
+  "metrics": {
+    "history": {
+      "NDCG@10": 0.5725802939184935,
+      "Recall@100": 0.8378787878787879,
+      "Recall@1000": 0.9299663299663299,
+      "MRR@10": 0.5618245951579285,
+      "num_topics": 99
+    },
+    "expansion": {
+      "NDCG@10": 0.609937588786499,
+      "Recall@100": 0.8555555555555556,
+      "Recall@1000": 0.9299663299663299,
+      "MRR@10": 0.60333493666827,
+      "num_topics": 99
+    },
+    "hyde": {
+      "NDCG@10": 0.512205708463355,
+      "Recall@100": 0.8855218855218856,
+      "Recall@1000": 0.9531986531986532,
+      "MRR@10": 0.5085137085137085,
+      "num_topics": 99
+    },
+    "rrf": {
+      "NDCG@10": 0.6113677221988199,
+      "Recall@100": 0.9026936026936027,
+      "Recall@1000": 0.9569023569023569,
+      "MRR@10": 0.5963524130190797,
+      "num_topics": 99
+    }
+  },
+  "timings": {
+    "retrieval": {
+      "index_seconds": 0.0,
+      "components": {
+        "history": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.07031504198675975,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.07097970799077302
+        },
+        "expansion": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.0688934589852579,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.06954616701113991
+        },
+        "hyde": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.07788675001938827,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.07846399999107234
+        }
+      },
+      "corpus_load_seconds": 0.11974266698234715,
+      "total_seconds": 0.35221312500652857
+    },
+    "fusion_seconds": 0.22886341699631885,
+    "scoring_seconds": 0.1375874160148669,
+    "total_seconds_before_export": 0.7226877500070259
+  },
+  "ranking_signatures": {
+    "history": "7920b05babe21c55594357660187c2114359b776cc1cfd2980d8177fdea0f7de",
+    "expansion": "106f312cb93f570176729ff78d86e2ea2e68e6980bbd9cce0dc10faa75181383",
+    "hyde": "581b8a0521ae696b7ddc0b62689eec240a2ca0b6cb3075da4746faf130121602"
+  },
+  "generation_sources": {
+    "expansion": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_expansion.jsonl",
+      "sha256": "d211dad1fac18d0ef08e169612e41ce5e982eed5f7f7b3f18f445656a9c01841"
+    },
+    "hyde": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/hyde/passages/sol_dev_full/psychology_dev.jsonl",
+      "sha256": "d6f98bceac1aa35fa175996298de63e67d77ad9e208f0b327c52c874d3577985"
+    }
+  },
+  "corpus_sha256": "6bb755d654b9dde9e9c026c0f4fa37091d29fa6b25b0cf8a44bba7ae48372c7d",
+  "benchmark_sha256": "50b4c579633fc3d1ca86804d2b15d0c16dc9ea16a3de9ec0f5420c221d326dbc",
+  "qrels_sha256": "cd697740d3ff467c2494eb2df0ec378e4a78ef744e5e3ceaae176fdb0eaae387"
+}

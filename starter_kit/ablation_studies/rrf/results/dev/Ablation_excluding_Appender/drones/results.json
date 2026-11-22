@@ -1,0 +1,88 @@
+{
+  "domain": "drones",
+  "split": "dev",
+  "expected_topics": 38,
+  "scored_topics": 38,
+  "excluded_topics": 0,
+  "metrics": {
+    "history": {
+      "NDCG@10": 0.29543179077705417,
+      "Recall@100": 0.73765664160401,
+      "Recall@1000": 0.9486842105263157,
+      "MRR@10": 0.31304302422723473,
+      "num_topics": 38
+    },
+    "expansion": {
+      "NDCG@10": 0.2862970499932054,
+      "Recall@100": 0.7530075187969925,
+      "Recall@1000": 0.9539473684210527,
+      "MRR@10": 0.3280701754385965,
+      "num_topics": 38
+    },
+    "hyde": {
+      "NDCG@10": 0.14120793645109792,
+      "Recall@100": 0.6318922305764412,
+      "Recall@1000": 0.886842105263158,
+      "MRR@10": 0.141624895572264,
+      "num_topics": 38
+    },
+    "rrf": {
+      "NDCG@10": 0.27501958490209605,
+      "Recall@100": 0.7766917293233083,
+      "Recall@1000": 0.9618421052631578,
+      "MRR@10": 0.29662698412698413,
+      "num_topics": 38
+    }
+  },
+  "timings": {
+    "retrieval": {
+      "index_seconds": 0.0,
+      "components": {
+        "history": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.023609916999703273,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.023846791998948902
+        },
+        "expansion": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.02745791702182032,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.0279676660138648
+        },
+        "hyde": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.023675291013205424,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.024038874980760738
+        }
+      },
+      "corpus_load_seconds": 0.05134191599790938,
+      "total_seconds": 0.1354551660188008
+    },
+    "fusion_seconds": 0.044619041989790276,
+    "scoring_seconds": 0.055797957989852875,
+    "total_seconds_before_export": 0.23731962498277426
+  },
+  "ranking_signatures": {
+    "history": "106ea9d2069a25d93afd122f44b72726ba329150dec3e8bda138811a83de0759",
+    "expansion": "784606e6198f06cf388db2353ef1327887355b523b9932178ec73b33ce113c7d",
+    "hyde": "887f406f264280918b2b7e14456ef118fa8b4038084de21011a0d54865031647"
+  },
+  "generation_sources": {
+    "expansion": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_expansion.jsonl",
+      "sha256": "d211dad1fac18d0ef08e169612e41ce5e982eed5f7f7b3f18f445656a9c01841"
+    },
+    "hyde": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/hyde/passages/sol_dev_full/drones_dev.jsonl",
+      "sha256": "ccf6b552f01fd063e9bad902a58044dac4af531bcccadaa78312dffd8a538c68"
+    }
+  },
+  "corpus_sha256": "4aacf077cf9f2ec550df30340dbd398abd7e0e90982b80b0d4414cd22b320aed",
+  "benchmark_sha256": "7f20f18a8ceaf44dc8d9f639da423671da78dd1ac5359d864066bcc8b65bd09e",
+  "qrels_sha256": "c9a08d8a32e4b070a9625b9c3f8e70acd3e5ffbc3877414731752b7a09f51f0a"
+}

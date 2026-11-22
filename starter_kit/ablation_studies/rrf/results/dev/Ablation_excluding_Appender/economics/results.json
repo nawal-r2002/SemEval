@@ -1,0 +1,88 @@
+{
+  "domain": "economics",
+  "split": "dev",
+  "expected_topics": 92,
+  "scored_topics": 92,
+  "excluded_topics": 0,
+  "metrics": {
+    "history": {
+      "NDCG@10": 0.4739532287949202,
+      "Recall@100": 0.8507246376811594,
+      "Recall@1000": 0.9380434782608695,
+      "MRR@10": 0.4805081090407177,
+      "num_topics": 92
+    },
+    "expansion": {
+      "NDCG@10": 0.4793982709593725,
+      "Recall@100": 0.8932971014492754,
+      "Recall@1000": 0.9380434782608695,
+      "MRR@10": 0.4676544168391995,
+      "num_topics": 92
+    },
+    "hyde": {
+      "NDCG@10": 0.36507057120238473,
+      "Recall@100": 0.8135869565217391,
+      "Recall@1000": 0.9782608695652174,
+      "MRR@10": 0.37367581090407176,
+      "num_topics": 92
+    },
+    "rrf": {
+      "NDCG@10": 0.422510540582191,
+      "Recall@100": 0.8942028985507247,
+      "Recall@1000": 0.9728260869565217,
+      "MRR@10": 0.39570824706694274,
+      "num_topics": 92
+    }
+  },
+  "timings": {
+    "retrieval": {
+      "index_seconds": 0.0,
+      "components": {
+        "history": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.06768120799097233,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.06839470900013112
+        },
+        "expansion": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.06563908400130458,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.0664208329981193
+        },
+        "hyde": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.06478320900350809,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.0653797920094803
+        }
+      },
+      "corpus_load_seconds": 0.1298942500143312,
+      "total_seconds": 0.3440399590181187
+    },
+    "fusion_seconds": 0.10637724999105558,
+    "scoring_seconds": 0.13018450001254678,
+    "total_seconds_before_export": 0.5843935830052942
+  },
+  "ranking_signatures": {
+    "history": "417dbad44d1b42c38c0b81ff059f5b006aef76a13df9ff4679513471895cfc41",
+    "expansion": "bb353d33830658f91c02a2a227e6769d07cf7b1fbc1cef62f194a37d31ba2fdc",
+    "hyde": "7e0ed144a023e40ea24aaa34db020eb860869167c7f77ccd57f7047e62809a53"
+  },
+  "generation_sources": {
+    "expansion": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_expansion.jsonl",
+      "sha256": "d211dad1fac18d0ef08e169612e41ce5e982eed5f7f7b3f18f445656a9c01841"
+    },
+    "hyde": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/hyde/passages/sol_dev_full/economics_dev.jsonl",
+      "sha256": "eb61b012bab1744a946a1e8f3ae70bbbe744a76573658e2c0088bf427ee89375"
+    }
+  },
+  "corpus_sha256": "4f218ae61e65567d8fb739a2551ce0bbfddb07a85d59472d0a8de1b8fac6f5e1",
+  "benchmark_sha256": "a5e0c188e63145270e998b5e62a1d4705eb29fcb7e59dce2da74a7bdddda6c90",
+  "qrels_sha256": "a4cf7c2e8268ca7d40c69cccbc934e93e1a217c504bba434bd8ea75059694355"
+}
