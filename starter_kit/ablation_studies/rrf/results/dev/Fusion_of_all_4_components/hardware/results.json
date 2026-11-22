@@ -1,0 +1,107 @@
+{
+  "domain": "hardware",
+  "split": "dev",
+  "expected_topics": 58,
+  "scored_topics": 58,
+  "excluded_topics": 0,
+  "metrics": {
+    "history": {
+      "NDCG@10": 0.33778416180358817,
+      "Recall@100": 0.7183908045977011,
+      "Recall@1000": 0.875,
+      "MRR@10": 0.3907224958949097,
+      "num_topics": 58
+    },
+    "appender": {
+      "NDCG@10": 0.33512696137914305,
+      "Recall@100": 0.735632183908046,
+      "Recall@1000": 0.875,
+      "MRR@10": 0.38296387520525454,
+      "num_topics": 58
+    },
+    "expansion": {
+      "NDCG@10": 0.3669306177574198,
+      "Recall@100": 0.7931034482758621,
+      "Recall@1000": 0.9267241379310345,
+      "MRR@10": 0.4064313081554461,
+      "num_topics": 58
+    },
+    "hyde": {
+      "NDCG@10": 0.23378331827047388,
+      "Recall@100": 0.7068965517241379,
+      "Recall@1000": 0.9181034482758621,
+      "MRR@10": 0.1991310892172961,
+      "num_topics": 58
+    },
+    "rrf": {
+      "NDCG@10": 0.34949576907195284,
+      "Recall@100": 0.7988505747126438,
+      "Recall@1000": 0.9439655172413793,
+      "MRR@10": 0.3572865353037767,
+      "num_topics": 58
+    }
+  },
+  "timings": {
+    "retrieval": {
+      "index_seconds": 6.135618667001836,
+      "components": {
+        "history": {
+          "cache_hit": false,
+          "cache_load_seconds": 4.9291993491351604e-05,
+          "retrieval_seconds": 0.6020204999949783,
+          "cache_write_seconds": 0.23375833401223645,
+          "total_seconds": 6.972186625003815
+        },
+        "appender": {
+          "cache_hit": false,
+          "cache_load_seconds": 5.7249999372288585e-05,
+          "retrieval_seconds": 0.5979974590009078,
+          "cache_write_seconds": 0.2334420409752056,
+          "total_seconds": 0.8322019169863779
+        },
+        "expansion": {
+          "cache_hit": false,
+          "cache_load_seconds": 4.9458001740276814e-05,
+          "retrieval_seconds": 0.6072515409905463,
+          "cache_write_seconds": 0.23291208400041796,
+          "total_seconds": 0.8408074170001782
+        },
+        "hyde": {
+          "cache_hit": false,
+          "cache_load_seconds": 4.616699879989028e-05,
+          "retrieval_seconds": 0.5327010840119328,
+          "cache_write_seconds": 0.23320095799863338,
+          "total_seconds": 0.7665020409913268
+        }
+      },
+      "corpus_load_seconds": 0.07675404200563207,
+      "total_seconds": 9.499130542011699
+    },
+    "fusion_seconds": 0.057644916989374906,
+    "scoring_seconds": 0.09162141699925996,
+    "total_seconds_before_export": 9.65381420799531
+  },
+  "ranking_signatures": {
+    "history": "7991aa1454056a6346a3b245c21cc1189e2661128608d016d142b387113c5e73",
+    "appender": "ed752addfe33ba6cd134f0dfcfc613ae5503ccd138dc1c35d948fc4e6427521a",
+    "expansion": "47f7f90cc50bb8709f48c075f5e341a921bcab102d8bc3cc2e965ed264938940",
+    "hyde": "93b7338d4e86ccfb5766fa4a077f9f68a76f266c2e67ac1fb1f124a50c545243"
+  },
+  "generation_sources": {
+    "appender": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_appender.jsonl",
+      "sha256": "66eb9a6d56342c23bf3ecc75aee56208b2f5b08ecc11a151e24e9162509c3675"
+    },
+    "expansion": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_expansion.jsonl",
+      "sha256": "d211dad1fac18d0ef08e169612e41ce5e982eed5f7f7b3f18f445656a9c01841"
+    },
+    "hyde": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/hyde/passages/sol_dev_full/hardware_dev.jsonl",
+      "sha256": "9c1530d70588418cd55eb0c78645c99ee0aeb0b830160fb8e2c1d6039488fd21"
+    }
+  },
+  "corpus_sha256": "b7be030e2f0475ffa40cf59943a49a9aa6978b1415cf721aa664391c2171bbc5",
+  "benchmark_sha256": "ca2b300a2728cdea9aacf77971d621fa5f82bd1966d99f607f2f83457d983de7",
+  "qrels_sha256": "ae19f1a23e3f5d1c9ff16e516fe3604b829e3d362dea7b57df1e197be7749b72"
+}

@@ -1,0 +1,107 @@
+{
+  "domain": "law",
+  "split": "dev",
+  "expected_topics": 66,
+  "scored_topics": 66,
+  "excluded_topics": 0,
+  "metrics": {
+    "history": {
+      "NDCG@10": 0.34369930884760724,
+      "Recall@100": 0.8232323232323233,
+      "Recall@1000": 0.9409090909090909,
+      "MRR@10": 0.42492784992784993,
+      "num_topics": 66
+    },
+    "appender": {
+      "NDCG@10": 0.34563835768865414,
+      "Recall@100": 0.8232323232323233,
+      "Recall@1000": 0.9484848484848485,
+      "MRR@10": 0.41521164021164025,
+      "num_topics": 66
+    },
+    "expansion": {
+      "NDCG@10": 0.354398632206534,
+      "Recall@100": 0.8674242424242424,
+      "Recall@1000": 0.959090909090909,
+      "MRR@10": 0.41443602693602694,
+      "num_topics": 66
+    },
+    "hyde": {
+      "NDCG@10": 0.2779140857404528,
+      "Recall@100": 0.9136363636363636,
+      "Recall@1000": 0.9772727272727273,
+      "MRR@10": 0.31664261664261667,
+      "num_topics": 66
+    },
+    "rrf": {
+      "NDCG@10": 0.3627685310047079,
+      "Recall@100": 0.8873737373737374,
+      "Recall@1000": 0.9772727272727273,
+      "MRR@10": 0.4185786435786436,
+      "num_topics": 66
+    }
+  },
+  "timings": {
+    "retrieval": {
+      "index_seconds": 5.86175029198057,
+      "components": {
+        "history": {
+          "cache_hit": false,
+          "cache_load_seconds": 3.749999450519681e-05,
+          "retrieval_seconds": 0.4971653340035118,
+          "cache_write_seconds": 0.27957679200335406,
+          "total_seconds": 6.63926020800136
+        },
+        "appender": {
+          "cache_hit": false,
+          "cache_load_seconds": 5.791598232463002e-05,
+          "retrieval_seconds": 0.5832654590194579,
+          "cache_write_seconds": 0.27769762501702644,
+          "total_seconds": 0.8618619999906514
+        },
+        "expansion": {
+          "cache_hit": false,
+          "cache_load_seconds": 5.6541000958532095e-05,
+          "retrieval_seconds": 0.53136258298764,
+          "cache_write_seconds": 0.2770502920029685,
+          "total_seconds": 0.8091744169942103
+        },
+        "hyde": {
+          "cache_hit": false,
+          "cache_load_seconds": 4.8833986511453986e-05,
+          "retrieval_seconds": 0.48230833301204257,
+          "cache_write_seconds": 0.3101622079848312,
+          "total_seconds": 0.793202625005506
+        }
+      },
+      "corpus_load_seconds": 0.07103858300251886,
+      "total_seconds": 9.185526833025506
+    },
+    "fusion_seconds": 0.06765625000116415,
+    "scoring_seconds": 0.10491141700185835,
+    "total_seconds_before_export": 9.364423124992754
+  },
+  "ranking_signatures": {
+    "history": "6a562a359eb180941e808aeb570acdb7aa97884775069d6d8ef88c781079c5dd",
+    "appender": "d5df4a2a76cca5cc6e03d66cb3c5d4629a2a5c2880a701520d686f729c51a7a4",
+    "expansion": "371147dd75bbbab59350f4163f1ffa16622441d895bc5b86fee9bb88aa1b04e1",
+    "hyde": "3c12ed25369363c93955c8ed73f99e5ab1523742648d0733ef41374f2508070c"
+  },
+  "generation_sources": {
+    "appender": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_appender.jsonl",
+      "sha256": "66eb9a6d56342c23bf3ecc75aee56208b2f5b08ecc11a151e24e9162509c3675"
+    },
+    "expansion": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_expansion.jsonl",
+      "sha256": "d211dad1fac18d0ef08e169612e41ce5e982eed5f7f7b3f18f445656a9c01841"
+    },
+    "hyde": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/hyde/passages/sol_dev_full/law_dev.jsonl",
+      "sha256": "2e4931881dbfd2bcbce59c1bef7e4661fe0125a1b25a9c2b571503e2c3177611"
+    }
+  },
+  "corpus_sha256": "7fe99a05101b130ccbd66bb43a3dad75c03a0dde4df9c1fd7fcee40728cbaa0b",
+  "benchmark_sha256": "7cbe2ebcb38fc4e94d675b79d5fabd686ba70f33209112ad2d7615ffc346e277",
+  "qrels_sha256": "3f96bb7c70181010bd673440778b7f5657cecfc23fb005396b7dee67d9d0ec3e"
+}

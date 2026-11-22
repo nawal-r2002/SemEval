@@ -1,0 +1,92 @@
+{
+  "domain": "sustainable_living",
+  "split": "dev",
+  "expected_topics": 84,
+  "scored_topics": 84,
+  "excluded_topics": 0,
+  "metrics": {
+    "appender": {
+      "NDCG@10": 0.5486526425958561,
+      "Recall@100": 0.9131519274376417,
+      "Recall@1000": 0.9568452380952381,
+      "MRR@10": 0.5364087301587301,
+      "num_topics": 84
+    },
+    "expansion": {
+      "NDCG@10": 0.5645597047736445,
+      "Recall@100": 0.9123582766439908,
+      "Recall@1000": 0.9568452380952381,
+      "MRR@10": 0.5406887755102041,
+      "num_topics": 84
+    },
+    "hyde": {
+      "NDCG@10": 0.5252903382887643,
+      "Recall@100": 0.8180697278911564,
+      "Recall@1000": 0.9613945578231292,
+      "MRR@10": 0.5242205215419501,
+      "num_topics": 84
+    },
+    "rrf": {
+      "NDCG@10": 0.588177215195777,
+      "Recall@100": 0.9241638321995465,
+      "Recall@1000": 0.986904761904762,
+      "MRR@10": 0.5851804610733182,
+      "num_topics": 84
+    }
+  },
+  "timings": {
+    "retrieval": {
+      "index_seconds": 0.0,
+      "components": {
+        "appender": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.057411624991800636,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.05797054199501872
+        },
+        "expansion": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.05637695800396614,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.056979209010023624
+        },
+        "hyde": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.06673112499993294,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.06712291701114736
+        }
+      },
+      "corpus_load_seconds": 0.1300547500140965,
+      "total_seconds": 0.32699254201725125
+    },
+    "fusion_seconds": 0.08276737501728348,
+    "scoring_seconds": 0.12947808299213648,
+    "total_seconds_before_export": 0.544930750009371
+  },
+  "ranking_signatures": {
+    "appender": "61b7b5dcaca703a706a03ed0793b5e337ba6feb0a533969f73b4d50081a7187a",
+    "expansion": "85c95fb50b4ef4bc231a4d6c0620c629391815eb7ecf03622a9e5c39452ab1ea",
+    "hyde": "c848d823c7202cc2002c17e378b828369c6889011920532b377a08e3ddb1cdf6"
+  },
+  "generation_sources": {
+    "appender": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_appender.jsonl",
+      "sha256": "66eb9a6d56342c23bf3ecc75aee56208b2f5b08ecc11a151e24e9162509c3675"
+    },
+    "expansion": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_expansion.jsonl",
+      "sha256": "d211dad1fac18d0ef08e169612e41ce5e982eed5f7f7b3f18f445656a9c01841"
+    },
+    "hyde": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/hyde/passages/sol_dev_full/sustainable_living_dev.jsonl",
+      "sha256": "550b34fa6fc2a398e5bc16497d88a32809ee52468356d3ba654a0b3334e48da8"
+    }
+  },
+  "corpus_sha256": "dfd21728dcf1b21634a66db49ba9f5aedd2b11b6ffbf18aea5ac4b35faf59839",
+  "benchmark_sha256": "e0c115a68b5d45f17f29027446744bb8f29245af7b10a88a99cb998ac74b173a",
+  "qrels_sha256": "1b6de621899eb76b6ca0bee1ad7eb9c290db4956c36bb3cd3f05e005197d995d"
+}

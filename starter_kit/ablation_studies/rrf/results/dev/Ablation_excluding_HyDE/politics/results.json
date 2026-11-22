@@ -1,0 +1,88 @@
+{
+  "domain": "politics",
+  "split": "dev",
+  "expected_topics": 54,
+  "scored_topics": 54,
+  "excluded_topics": 0,
+  "metrics": {
+    "history": {
+      "NDCG@10": 0.3218657379932894,
+      "Recall@100": 0.7955026455026455,
+      "Recall@1000": 0.964021164021164,
+      "MRR@10": 0.3722957084068195,
+      "num_topics": 54
+    },
+    "appender": {
+      "NDCG@10": 0.3369729239100798,
+      "Recall@100": 0.8232804232804233,
+      "Recall@1000": 0.964021164021164,
+      "MRR@10": 0.38798500881834214,
+      "num_topics": 54
+    },
+    "expansion": {
+      "NDCG@10": 0.36367161539892096,
+      "Recall@100": 0.8523809523809524,
+      "Recall@1000": 0.964021164021164,
+      "MRR@10": 0.39449588477366254,
+      "num_topics": 54
+    },
+    "rrf": {
+      "NDCG@10": 0.33765867966707436,
+      "Recall@100": 0.8193121693121692,
+      "Recall@1000": 0.964021164021164,
+      "MRR@10": 0.3817313345091123,
+      "num_topics": 54
+    }
+  },
+  "timings": {
+    "retrieval": {
+      "index_seconds": 0.0,
+      "components": {
+        "history": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.031091874989215285,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.03139425002154894
+        },
+        "appender": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.03032024999265559,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.030876458011334762
+        },
+        "expansion": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.030715875007444993,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.03127037498052232
+        }
+      },
+      "corpus_load_seconds": 0.07928841697867028,
+      "total_seconds": 0.18275374997756444
+    },
+    "fusion_seconds": 0.029008541983785108,
+    "scoring_seconds": 0.06390062501304783,
+    "total_seconds_before_export": 0.27746983399265446
+  },
+  "ranking_signatures": {
+    "history": "9f3d3c2360d66812496eab16c712fa73d1b0588875c7eca1352bab262e1f90e4",
+    "appender": "010e5d746a2b867adc2ebdd3bd55998d035ba1dbcd93994b0aa96b1ad492b0dd",
+    "expansion": "a35e21a05d2071ae4d32ed4c9cbdacecac4914a73f53c2ac5df27833406da87e"
+  },
+  "generation_sources": {
+    "appender": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_appender.jsonl",
+      "sha256": "66eb9a6d56342c23bf3ecc75aee56208b2f5b08ecc11a151e24e9162509c3675"
+    },
+    "expansion": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_expansion.jsonl",
+      "sha256": "d211dad1fac18d0ef08e169612e41ce5e982eed5f7f7b3f18f445656a9c01841"
+    }
+  },
+  "corpus_sha256": "43116632dd6d9bc971e97d536075468cdfec609d1fd9c56287986ee404ca3643",
+  "benchmark_sha256": "f2c83ae45f0eb78661c39b3c83bb5e6c4eefcb0e031fb8c1f4fd46a6b6e7bfb6",
+  "qrels_sha256": "b4a89ff4bb4af9bed27a5f58905a17b099f710875d8d5abcf07dc2ea64eec105"
+}

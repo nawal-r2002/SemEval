@@ -1,0 +1,164 @@
+HOW TO USE THIS FOR ABLATIONS AND RRF
+
+1. WHAT THE RUNNER DOES
+
+run_rrf_ablations.py searches independently with each selected component, then
+combines their document rankings with Reciprocal Rank Fusion (RRF). It uses
+OfficialBM25 with k1=0.9 and b=0.4 and scores the fused and individual rankings.
+
+Defaults: all four components, equal weights of 1, RRF k=60, top-1000 retrieval,
+all 11 domains, and the dev split. RRF k is separate from retrieval depth.
+
+The four component names accepted by --components are:
+  history:   Original current question plus full stored conversation history.
+  appender:  GPT-6.1 Sol appender rewrite plus full history at retrieval.
+  expansion: GPT-6.1 Sol reasoning-expanded query plus full history at retrieval.
+  hyde:      GPT-6.1 Sol hypothetical passage ALONE. History was used during
+             generation; it is not appended again during retrieval.
+
+Removing a component excludes its separate ranking from fusion. For example,
+removing history does not remove the history already used by the other methods.
+The full system is a reference, not an assumption that all four will be best.
+
+2. REQUIREMENTS AND INPUTS
+
+Run the commands below from the repository root. Use the existing .venv with
+the project dependencies installed and a working JVM for Pyserini.
+
+The dataset must be under data/reteco_data/track2_recor/ by default. Generated
+text is loaded from these existing locations, with SPLIT replaced by train/dev:
+  starter_kit/rewrite/gpt_6_1_sol/rewrites_SPLIT_appender.jsonl
+  starter_kit/rewrite/gpt_6_1_sol/rewrites_SPLIT_expansion.jsonl
+  starter_kit/hyde/passages/sol_SPLIT_full/<domain>_SPLIT.jsonl
+
+Both train and dev generation inputs are now available locally. Include the
+two new train rewrite JSONL files in the commit so teammates receive them too.
+Only selected components require their generated artifacts. Missing or stale
+inputs fail validation before retrieval starts; there is no silent fallback.
+
+This runner makes no API calls and requires no API key. Text generation is
+separate. Training/development rankings must never be mixed in one fusion run.
+
+On macOS, select the configured JVM in the same terminal before retrieval:
+  export JAVA_HOME="$(/usr/libexec/java_home)"
+  export JVM_PATH="$JAVA_HOME/lib/server/libjvm.dylib"
+
+3. VALIDATE INPUTS WITHOUT RUNNING RETRIEVAL
+
+  .venv/bin/python starter_kit/ablation_studies/rrf/run_rrf_ablations.py --split dev --check-inputs
+
+  .venv/bin/python starter_kit/ablation_studies/rrf/run_rrf_ablations.py --split train --check-inputs
+
+Expected full-split coverage: 858 dev questions or 2,113 training questions.
+
+4. RUN THE FULL EQUAL-WEIGHT FUSION
+
+All four components on dev:
+  .venv/bin/python -u starter_kit/ablation_studies/rrf/run_rrf_ablations.py --split dev
+
+All four components on train:
+  .venv/bin/python -u starter_kit/ablation_studies/rrf/run_rrf_ablations.py --split train
+
+The -u flag displays output immediately. You will see domain progress, indexing
+and retrieval progress bars, cache reuse messages, and evaluation scores.
+
+5. RUN COMPONENT ABLATIONS
+
+Keep k=60, equal weights, depth=1000, and the same split for these comparisons.
+
+Without HyDE:
+  .venv/bin/python -u starter_kit/ablation_studies/rrf/run_rrf_ablations.py --split dev --components history appender expansion
+
+Without expansion:
+  .venv/bin/python -u starter_kit/ablation_studies/rrf/run_rrf_ablations.py --split dev --components history appender hyde
+
+Without appender:
+  .venv/bin/python -u starter_kit/ablation_studies/rrf/run_rrf_ablations.py --split dev --components history expansion hyde
+
+Without the separate Full History ranking:
+  .venv/bin/python -u starter_kit/ablation_studies/rrf/run_rrf_ablations.py --split dev --components appender expansion hyde
+
+Optional: without both expansion and HyDE:
+  .venv/bin/python -u starter_kit/ablation_studies/rrf/run_rrf_ablations.py --split dev --components history appender
+
+Replace --split dev with --split train to repeat any configuration on train.
+Compare each score against the full-system score. A decrease after removal
+supports that component's usefulness in this configuration; an increase means
+removing it helped. These effects are not independent quantities to add together.
+
+6. RRF TUNING (SEPARATE FROM THE FIXED-SETTING ABLATIONS)
+
+Use train to select settings, then freeze the choice and evaluate on dev.
+The component weight multiplies its reciprocal-rank contribution:
+  contribution = component_weight / (rrf_k + document_rank)
+Document rank starts at 1. Missing documents contribute nothing from that list.
+
+Example: try k=30 while keeping equal weights:
+  .venv/bin/python -u starter_kit/ablation_studies/rrf/run_rrf_ablations.py --split train --rrf-k 30
+
+Example: give expansion weight 2, leaving the others at 1:
+  .venv/bin/python -u starter_kit/ablation_studies/rrf/run_rrf_ablations.py --split train --components history appender expansion hyde --weights 1 1 2 1
+
+--weights requires one positive weight per --components entry, in that order.
+For a component-removal ablation, omit the component instead of assigning zero.
+Changing weights or RRF k reuses the same retrieval caches. Keep tuned-system
+results separate from the default equal-weight ablations in the report.
+
+7. LOCAL CACHES AND FIRST-RUN BEHAVIOR
+
+The runner validates generated text, processes one domain at a time, and builds
+one BM25 index per domain only when a selected ranking cache is missing.
+Top-1000 rankings are compressed under data/rrf_cache/<component>/<split>/.
+This directory is Git-ignored. Do not commit these large local ranking files.
+
+Later ablations and tuning runs reuse caches. A fresh checkout on a teammate's
+machine needs its own first retrieval run unless caches are shared separately.
+Changed queries, corpus, retrieval code, split, or depth get a different cache.
+An interrupted run can reuse completed component caches when rerun. Use
+--refresh-cache only when you deliberately want to repeat retrieval.
+
+8. RESULTS AND FILES TO USE IN THE REPORT
+
+Results are saved under starter_kit/ablation_studies/rrf/results/<split>/.
+For the default settings over all domains, the folder names are:
+  Fusion_of_all_4_components/
+  Ablation_excluding_HyDE/
+  Ablation_excluding_Expansion/
+  Ablation_excluding_Appender/
+  Ablation_excluding_Full_History/
+Other subsets are named by the omitted components. Nondefault settings or
+selected-domain runs receive a suffix so they do not overwrite the baseline.
+Repeating the same default experiment refreshes that experiment's result files.
+
+Each experiment saves:
+  summary.json: configuration, input fingerprints, domain and macro metrics,
+                timings, and fresh/cached/mixed retrieval status.
+  results.csv: nDCG@10 table for each component and fusion, by domain and macro.
+  metrics.csv: nDCG@10, Recall@100, Recall@1000, and MRR@10 for every method.
+  <domain>/results.json: domain metrics, timings, and input provenance.
+  <domain>/per_query.json: nDCG@10 for each question and method.
+  <domain>/per_query_metrics.json: all four metrics for each question and method.
+
+Use nDCG@10 as the primary report metric. All macro metrics weight domains
+equally; they are not pooled averages over questions. Use all 11 domains for
+the overall benchmark comparison. MRR@10 is zero if the top ten contain no
+relevant document. Recall uses the available ranking; lowering --depth below
+the recall cutoff restricts the candidates available to that measurement.
+
+Timing records separate index construction, retrieval, cache loading/writing,
+fusion, and scoring. Summary wall time excludes final summary export. Compare
+fresh and cached runtimes separately. Large intermediate rankings are kept
+locally, not in the result folders; final JSON/CSV files are suitable to commit.
+
+9. CUSTOM PATHS AND HELP
+
+  --data DATASET_ROOT
+  --appender APPENDER_JSONL
+  --expansion EXPANSION_JSONL
+  --hyde-cache HYDE_JSONL_DIRECTORY
+  --cache-dir LOCAL_RANKING_CACHE
+  --out RESULT_DIRECTORY
+  --domains biology drones
+
+Full option list:
+  .venv/bin/python starter_kit/ablation_studies/rrf/run_rrf_ablations.py --help

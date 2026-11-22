@@ -1,0 +1,107 @@
+{
+  "domain": "politics",
+  "split": "dev",
+  "expected_topics": 54,
+  "scored_topics": 54,
+  "excluded_topics": 0,
+  "metrics": {
+    "history": {
+      "NDCG@10": 0.3218657379932894,
+      "Recall@100": 0.7955026455026455,
+      "Recall@1000": 0.964021164021164,
+      "MRR@10": 0.3722957084068195,
+      "num_topics": 54
+    },
+    "appender": {
+      "NDCG@10": 0.3369729239100798,
+      "Recall@100": 0.8232804232804233,
+      "Recall@1000": 0.964021164021164,
+      "MRR@10": 0.38798500881834214,
+      "num_topics": 54
+    },
+    "expansion": {
+      "NDCG@10": 0.36367161539892096,
+      "Recall@100": 0.8523809523809524,
+      "Recall@1000": 0.964021164021164,
+      "MRR@10": 0.39449588477366254,
+      "num_topics": 54
+    },
+    "hyde": {
+      "NDCG@10": 0.3099245799642439,
+      "Recall@100": 0.8295414462081129,
+      "Recall@1000": 0.9740740740740741,
+      "MRR@10": 0.35153586125808345,
+      "num_topics": 54
+    },
+    "rrf": {
+      "NDCG@10": 0.3708176507037443,
+      "Recall@100": 0.8678130511463844,
+      "Recall@1000": 0.9796296296296296,
+      "MRR@10": 0.40496031746031746,
+      "num_topics": 54
+    }
+  },
+  "timings": {
+    "retrieval": {
+      "index_seconds": 5.3516298749891575,
+      "components": {
+        "history": {
+          "cache_hit": false,
+          "cache_load_seconds": 3.641701187007129e-05,
+          "retrieval_seconds": 0.364474166999571,
+          "cache_write_seconds": 0.22879274998558685,
+          "total_seconds": 5.94547866602079
+        },
+        "appender": {
+          "cache_hit": false,
+          "cache_load_seconds": 4.24169993493706e-05,
+          "retrieval_seconds": 0.3660858749935869,
+          "cache_write_seconds": 0.2669140000070911,
+          "total_seconds": 0.6336295829969458
+        },
+        "expansion": {
+          "cache_hit": false,
+          "cache_load_seconds": 4.7707988414913416e-05,
+          "retrieval_seconds": 0.36941233300603926,
+          "cache_write_seconds": 0.21922941697994247,
+          "total_seconds": 0.5892828330106568
+        },
+        "hyde": {
+          "cache_hit": false,
+          "cache_load_seconds": 3.2790994737297297e-05,
+          "retrieval_seconds": 0.34438933298224583,
+          "cache_write_seconds": 0.22436216700589284,
+          "total_seconds": 0.569229541986715
+        }
+      },
+      "corpus_load_seconds": 0.0683750830066856,
+      "total_seconds": 7.815797832998214
+    },
+    "fusion_seconds": 0.05079304098035209,
+    "scoring_seconds": 0.08318791698548011,
+    "total_seconds_before_export": 7.95562950000749
+  },
+  "ranking_signatures": {
+    "history": "9f3d3c2360d66812496eab16c712fa73d1b0588875c7eca1352bab262e1f90e4",
+    "appender": "010e5d746a2b867adc2ebdd3bd55998d035ba1dbcd93994b0aa96b1ad492b0dd",
+    "expansion": "a35e21a05d2071ae4d32ed4c9cbdacecac4914a73f53c2ac5df27833406da87e",
+    "hyde": "5aefee11311ab4b21330de361429f6dbe9c3195afa910cfd3697a2d143b8064e"
+  },
+  "generation_sources": {
+    "appender": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_appender.jsonl",
+      "sha256": "66eb9a6d56342c23bf3ecc75aee56208b2f5b08ecc11a151e24e9162509c3675"
+    },
+    "expansion": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_expansion.jsonl",
+      "sha256": "d211dad1fac18d0ef08e169612e41ce5e982eed5f7f7b3f18f445656a9c01841"
+    },
+    "hyde": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/hyde/passages/sol_dev_full/politics_dev.jsonl",
+      "sha256": "f2cab256e86fb9036337f06c523c08959581bd26f027c9a743eea7c01fe9ead5"
+    }
+  },
+  "corpus_sha256": "43116632dd6d9bc971e97d536075468cdfec609d1fd9c56287986ee404ca3643",
+  "benchmark_sha256": "f2c83ae45f0eb78661c39b3c83bb5e6c4eefcb0e031fb8c1f4fd46a6b6e7bfb6",
+  "qrels_sha256": "b4a89ff4bb4af9bed27a5f58905a17b099f710875d8d5abcf07dc2ea64eec105"
+}

@@ -1,0 +1,88 @@
+{
+  "domain": "robotics",
+  "split": "dev",
+  "expected_topics": 75,
+  "scored_topics": 75,
+  "excluded_topics": 0,
+  "metrics": {
+    "history": {
+      "NDCG@10": 0.5123004579179129,
+      "Recall@100": 0.8526507936507937,
+      "Recall@1000": 0.9362222222222223,
+      "MRR@10": 0.5359047619047619,
+      "num_topics": 75
+    },
+    "expansion": {
+      "NDCG@10": 0.5453327504359364,
+      "Recall@100": 0.8626507936507938,
+      "Recall@1000": 0.9406666666666667,
+      "MRR@10": 0.552031746031746,
+      "num_topics": 75
+    },
+    "hyde": {
+      "NDCG@10": 0.421144901503601,
+      "Recall@100": 0.7972063492063493,
+      "Recall@1000": 0.9788888888888889,
+      "MRR@10": 0.39262962962962966,
+      "num_topics": 75
+    },
+    "rrf": {
+      "NDCG@10": 0.5417467913936688,
+      "Recall@100": 0.8937619047619048,
+      "Recall@1000": 0.9833333333333333,
+      "MRR@10": 0.5520899470899471,
+      "num_topics": 75
+    }
+  },
+  "timings": {
+    "retrieval": {
+      "index_seconds": 0.0,
+      "components": {
+        "history": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.048682874999940395,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.04905362499994226
+        },
+        "expansion": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.04816841598949395,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.04879416699986905
+        },
+        "hyde": {
+          "cache_hit": true,
+          "cache_load_seconds": 0.04809716701856814,
+          "retrieval_seconds": 0.0,
+          "cache_write_seconds": 0.0,
+          "total_seconds": 0.048420875013107434
+        }
+      },
+      "corpus_load_seconds": 0.11686733399983495,
+      "total_seconds": 0.27651083399541676
+    },
+    "fusion_seconds": 0.08216508300392888,
+    "scoring_seconds": 0.11149683300754987,
+    "total_seconds_before_export": 0.47338049998506904
+  },
+  "ranking_signatures": {
+    "history": "c476f6299087420ce9ea48caca234829691189ed9eed78e7ec8ff86ecec7526f",
+    "expansion": "ef52f58fb693ed5ed6a9015d22492e231e27e78bfb023b3cba445b0ac0f5b9e1",
+    "hyde": "b6ee489e99e4e3ebc27f1b810ac6bee30264e2731463ca0f43bebf997ac0d7b6"
+  },
+  "generation_sources": {
+    "expansion": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/rewrite/gpt_6_1_sol/rewrites_dev_expansion.jsonl",
+      "sha256": "d211dad1fac18d0ef08e169612e41ce5e982eed5f7f7b3f18f445656a9c01841"
+    },
+    "hyde": {
+      "path": "/Users/sanjayramesh/Desktop/SemEval/starter_kit/hyde/passages/sol_dev_full/robotics_dev.jsonl",
+      "sha256": "7bf45cc39b6e3bab3c80a59cb71d4c12029080d92087db431009e9ff07bda733"
+    }
+  },
+  "corpus_sha256": "18d9700bd84bc387cc46fef1470eff30c132a12462408730fac6efa8dad8c07f",
+  "benchmark_sha256": "c2fe7c7ebbccd27266e87eb1e81d3f3d88d6732278f54309580370e12f3ff5eb",
+  "qrels_sha256": "6b663d00dd84acdde64597d022da6b1c0514ffb1543e68e2a650a2891f431e09"
+}
