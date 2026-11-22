@@ -1,0 +1,13 @@
+Domain,Current,HyDE,Scored turns,Expected turns,Complete
+biology,0.20337,0.63232,115,115,True
+drones,0.16950,0.28327,38,38,True
+earth_science,0.21955,0.59940,133,133,True
+economics,0.16287,0.34414,92,92,True
+hardware,0.16053,0.22693,58,58,True
+law,0.11465,0.24155,66,66,True
+medicalsciences,0.11677,0.13657,44,44,True
+politics,0.15141,0.32359,54,54,True
+psychology,0.25957,0.56590,99,99,True
+robotics,0.15736,0.36710,75,75,True
+sustainable_living,0.29377,0.51785,84,84,True
+Macro Average,0.18267,0.38533,,,
