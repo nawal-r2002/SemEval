@@ -1,0 +1,73 @@
+{
+  "selection_split": "train",
+  "grid": {
+    "k_values": [
+      1,
+      5,
+      10,
+      20,
+      30,
+      40,
+      60,
+      80,
+      100
+    ],
+    "weight_values": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2
+    ],
+    "configs": 4761
+  },
+  "chosen_on_train": {
+    "tuned": {
+      "k": 1,
+      "weights": {
+        "history": 0.0,
+        "appender": 1.5,
+        "expansion": 2.0,
+        "hyde": 2.0
+      }
+    },
+    "k_only": {
+      "k": 1,
+      "weights": {
+        "history": 0.5,
+        "appender": 0.5,
+        "expansion": 0.5,
+        "hyde": 0.5
+      }
+    },
+    "default": {
+      "k": 60,
+      "weights": {
+        "history": 0.5,
+        "appender": 0.5,
+        "expansion": 0.5,
+        "hyde": 0.5
+      }
+    }
+  },
+  "train_macro_ndcg10": {
+    "tuned": 0.4825274814628882,
+    "k_only": 0.47563550181423864,
+    "default": 0.46706561085371107,
+    "history": 0.4538782018242321,
+    "appender": 0.4576878590929709,
+    "expansion": 0.4677686887534042,
+    "hyde": 0.3935449291691595,
+    "oracle": 0.5666425566940478
+  },
+  "dev_macro_ndcg10": {
+    "history": 0.43787448406565554,
+    "appender": 0.44225413034951266,
+    "expansion": 0.4578243859934059,
+    "hyde": 0.3839609483334035,
+    "default": 0.4595734811451372,
+    "k_only": 0.4707785382056693,
+    "tuned": 0.47864904364325317,
+    "oracle": 0.5556423929011554
+  }
+}
